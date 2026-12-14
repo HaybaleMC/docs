@@ -17,6 +17,7 @@ export default defineConfig({
     siteTitle: 'Haybale',
 
     nav: [
+      { text: 'Website', link: 'https://haybalemc.github.io/' },
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Plugins', link: '/compatibility/plugins' },
       { text: 'Development', link: '/development/building' },

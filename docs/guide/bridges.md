@@ -22,6 +22,11 @@ Haybale only bridges legacy calls that can be mapped onto **Folia's real thread-
 - When called from the global tick thread, there is zero extra work.
 - When called from another thread (for example, EssentialsX `/time` run by a player on a region thread), Haybale validates arguments up front and queues the write via `RegionizedServer#addTask(...)` so the mutation still runs strictly on the global tick thread.
 
+### Off-Global `ConsoleCommandSender` Dispatch
+- Many GUI, shop, crate, and vote plugins call `Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ...)` from player events (region threads) or async callbacks.
+- When `global-console-command-dispatch` is enabled, Haybale queues off-global `ConsoleCommandSender` commands onto `RegionizedServer#addTask(...)` so they execute strictly on the global tick thread without blocking the caller.
+- Player, entity, block, and custom command senders keep strict region/global ownership checks.
+
 ### Paper & Bukkit APIs
 - **`MetadataStoreBase`:** Synchronized for concurrent multi-region reads and writes.
 - **`PermissibleBase`:** Thread-safe snapshots and timed `PermissionAttachment` expiry routed through `EntityScheduler` or `GlobalRegionScheduler`.

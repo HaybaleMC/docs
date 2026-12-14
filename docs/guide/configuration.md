@@ -7,6 +7,7 @@ Haybale stores its settings in `config/haybale.yml`, loaded early during startup
 ```yaml
 compatibility:
   enabled: true
+  check-for-updates: true
 
   plugin-loading:
     mode: ALLOW_UNMARKED
@@ -23,6 +24,7 @@ compatibility:
     legacy-teleport-async: true
     global-world-time-weather: true
     global-world-settings: true
+    global-console-command-dispatch: true
     off-region-tps-fallback: true
 
   diagnostics:
@@ -34,6 +36,9 @@ compatibility:
 
 ### `compatibility.enabled`
 Master switch for all Haybale bridges. Set to `false` to run pure strict Canvas/Folia behavior.
+
+### `compatibility.check-for-updates`
+Runs a lightweight async check against GitHub Releases once after boot (default `true`). Logs one notice if a newer build is available and pre-warms `/haybale version`. Silent when offline.
 
 ### `compatibility.plugin-loading`
 - **`mode`**
@@ -63,6 +68,7 @@ Every runtime bridge can be toggled independently and reloaded without restartin
 - **`legacy-teleport-async`**: Forwards `Entity#teleport` and `Player#teleport` to `teleportAsync(...)` without blocking.
 - **`global-world-time-weather`**: Queues off-global `World` time and weather setters onto the global tick thread.
 - **`global-world-settings`**: Queues off-global `setPVP`, `setHardcore`, `setSpawnLimit`, and `setTicksPerSpawns` onto the global tick thread.
+- **`global-console-command-dispatch`**: Queues off-global `Bukkit#dispatchCommand(ConsoleCommandSender, ...)` calls onto the global tick thread.
 - **`off-region-tps-fallback`**: Lets off-region `getTPS()` and `getAverageTickTime()` read the global tick handle instead of throwing.
 
 ### `compatibility.diagnostics`

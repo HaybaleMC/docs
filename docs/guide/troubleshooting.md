@@ -6,7 +6,7 @@ Start with:
 
 ```text
 /haybale diagnostics
-/haybale compatibility plugins
+/haybale compatibility failures
 ```
 
 Then inspect any plugin with failures:
