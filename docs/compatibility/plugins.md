@@ -22,7 +22,7 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **Simple Voice Chat `2.6.27`** | Native Folia | Started on `udp/24454`, live handshakes verified, `0` errors. |
 | **peyajAuth `1.8.2`** | Native Folia/Paper | SQLite + HikariCP, PlaceholderAPI, live logins (`0` errors). |
 | **SkBee `3.26.0`** | Native Paper/Folia | 532 elements loaded (`0` errors). Scoreboard/World Creator elements self-disable on Folia. Requires `Skript`. |
-| **VoidGen** | World generator | Default void generator runs with `0` Haybale errors. Pair with [Worlds](https://modrinth.com/plugin/worlds), not Multiverse-Core. |
+| **VoidGen** | World generator | Default void generator runs with `0` Haybale errors. Pair with [Worlds](https://modrinth.com/plugin/worlds-1), not Multiverse-Core. |
 | **Geyser-Spigot `2.12.2-b1333`** | Native Folia | Enabled cleanly on `udp/19132` (`0` errors; Bedrock client join test pending). |
 
 ## Experimental Working (Unmarked Paper / Spigot)
@@ -40,7 +40,7 @@ These plugins do not declare `folia-supported: true` and run via Haybale's defau
 
 | Plugin & Version | Why It Fails | Recommended Alternative |
 | :--- | :--- | :--- |
-| **Multiverse-Core `5.8.2`–`5.8.3`** | Calls cross-region `CraftBlock#getType()` in `BlockSafety`, off-global `createWorld()` on player `/mv create`, and sync `unloadWorld()`. | **[Worlds](https://modrinth.com/plugin/worlds)** (by TheNextLvl) + **PerWorlds** |
+| **Multiverse-Core `5.8.2`–`5.8.3`** | Calls cross-region `CraftBlock#getType()` in `BlockSafety`, off-global `createWorld()` on player `/mv create`, and sync `unloadWorld()`. | **[Worlds](https://modrinth.com/plugin/worlds-1)** *(Folia/Paper 26.3)* |
 | **FastAsyncWorldEdit `2.16.3`** *(Paper build)* | Reads removed Paper NMS field `MinecraftServer.currentTick` on `//wand`. | Use a Folia-compatible WorldEdit/FAWE build |
 
 Have a plugin test result to add? Share `/haybale diagnostics report` on [Discord](https://discord.gg/hZAaKgrHAW) or open a PR to [docs/COMPATIBILITY_MATRIX.md](https://github.com/HaybaleMC/Haybale/blob/main/docs/COMPATIBILITY_MATRIX.md).
