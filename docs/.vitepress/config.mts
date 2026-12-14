@@ -21,7 +21,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Plugins', link: '/compatibility/plugins' },
       { text: 'Development', link: '/development/building' },
-      { text: 'Downloads', link: 'https://github.com/HaybaleMC/Haybale/releases' },
+      { text: 'Downloads', link: 'https://haybalemc.github.io/#downloads' },
     ],
 
     sidebar: {

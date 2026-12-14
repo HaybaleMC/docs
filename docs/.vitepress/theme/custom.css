@@ -20,6 +20,10 @@
   --hb-scrollbar-thumb-active: rgba(229, 169, 76, 0.8);
 }
 
+.VPNavBarTitle .logo {
+  height: 38px;
+}
+
 /* Firefox (guarded so Chromium/Safari keep custom 6px ::-webkit-scrollbar styling) */
 @supports not selector(::-webkit-scrollbar) {
   * {
