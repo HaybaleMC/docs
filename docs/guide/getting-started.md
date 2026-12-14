@@ -13,11 +13,11 @@ Back up your worlds before migrating an existing Paper server. Haybale does not 
 
 ## Option 1: Manual Setup
 
-1. Download the latest `haybale-26.3-<build>.jar` from [GitHub Releases](https://github.com/HaybaleMC/Haybale/releases).
+1. Download the latest `haybale-26.3-<build>.jar` from [Haybale Downloads](https://haybalemc.github.io/#downloads).
 2. Place it in your server folder and start it with Java 25:
 
 ```bash
-java -Xms2G -Xmx4G -XX:+UseG1GC -jar haybale-26.3-5.jar --nogui
+java -Xms2G -Xmx4G -XX:+UseG1GC -jar haybale-26.3-6.jar --nogui
 ```
 
 3. Accept `eula.txt` (`eula=true`) and start the server again.
@@ -34,7 +34,7 @@ Haybale ships an official `PTDL_v2` egg that pulls directly from GitHub Releases
 4. Set `HAYBALE_VERSION` to:
    - `latest` — newest build
    - `26.3` — newest build for Minecraft 26.3
-   - `v26.3-5` — exact release tag
+   - `v26.3-6` — exact release tag
 
 ## Verifying Startup
 
