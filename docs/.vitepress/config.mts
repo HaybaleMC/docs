@@ -8,7 +8,8 @@ export default defineConfig({
   lastUpdated: true,
 
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/docs/favicon.png' }],
+    ['link', { rel: 'icon', href: '/docs/favicon.ico?v=2', sizes: 'any' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/docs/favicon.png?v=2' }],
     ['meta', { name: 'theme-color', content: '#d9943b' }],
   ],
 
