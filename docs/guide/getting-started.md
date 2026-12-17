@@ -1,6 +1,6 @@
 # Getting Started
 
-Haybale is a Minecraft **26.3** server fork of [Canvas](https://github.com/CraftCanvasMC/Canvas) (Folia / Paper).
+Haybale is a Minecraft **26.3** (stable) / **26.4** (dev) server fork of [Canvas](https://github.com/CraftCanvasMC/Canvas).
 
 ## Requirements
 
