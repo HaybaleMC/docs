@@ -13,7 +13,7 @@ Back up your worlds before migrating an existing Paper server. Haybale does not 
 
 ## Option 1: Manual Setup
 
-1. Download the latest `haybale-26.3-<build>.jar` from [Haybale Downloads](https://haybalemc.github.io/#downloads).
+1. Download the latest `haybale-26.3-<build>.jar` from [Haybale Downloads](https://haybalemc.github.io/downloads/).
 2. Place it in your server folder and start it with Java 25:
 
 ```bash
@@ -32,8 +32,9 @@ Haybale ships an official `PTDL_v2` egg that pulls directly from GitHub Releases
 2. In your panel go to **Admin → Nests → Minecraft → Import Egg** and upload `egg-haybale.json`.
 3. Create a server using the **Haybale** egg (`Java 25` image: `ghcr.io/pterodactyl/yolks:java_25`).
 4. Set `HAYBALE_VERSION` to:
-   - `latest` — newest build
-   - `26.3` — newest build for Minecraft 26.3
+   - `latest` — newest stable build
+   - `dev` — newest development/pre-release build
+   - `26.3` / `26.4` — newest build for that Minecraft version
    - `v26.3-6` — exact release tag
 
 ## Verifying Startup

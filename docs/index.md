@@ -17,7 +17,7 @@ hero:
       link: /compatibility/plugins
     - theme: alt
       text: Downloads
-      link: https://haybalemc.github.io/#downloads
+      link: https://haybalemc.github.io/downloads/
 
 features:
   - title: Safe Bridges

@@ -22,7 +22,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Plugins', link: '/compatibility/plugins' },
       { text: 'Development', link: '/development/building' },
-      { text: 'Downloads', link: 'https://haybalemc.github.io/#downloads' },
+      { text: 'Downloads', link: 'https://haybalemc.github.io/downloads/' },
     ],
 
     sidebar: {
