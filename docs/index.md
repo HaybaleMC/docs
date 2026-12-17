@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Haybale
-  text: Region-threaded Minecraft 26.3 / 26.4
+  text: Region-threaded Minecraft 26.3
   tagline: Bringing practical Paper/Bukkit plugin compatibility to Canvas without weakening thread safety.
   image:
     src: /logo.svg
