@@ -17,13 +17,16 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **FancyNpcs `2.12.1+383`** | Native Paper/Folia | Clean startup alongside FancyHolograms, `0` errors. |
 | **PlaceholderAPI `2.12.3`** | Native Folia | Multiple expansions registered cleanly, `0` errors. |
 | **PacketEvents `2.15.0`** | Native Folia | Loaded `V_26_3`/`V_26_4` mappings on live joins, `0` errors. |
-| **ViaVersion `5.13.0`** | Native Folia | Detected MC `26.3 (777)`, `0` errors. |
-| **ViaBackwards `5.13.0`** | Native Folia | Clean startup with ViaVersion, `0` errors. |
+| **ViaVersion `5.13.0`–`5.13.2`** | Native Folia | Detected MC `26.3 (777)`, `0` errors. |
+| **ViaBackwards `5.13.0`–`5.13.2`** | Native Folia | Clean startup with ViaVersion, `0` errors. |
 | **Simple Voice Chat `2.6.27`** | Native Folia | Started on `udp/24454`, live handshakes verified, `0` errors. |
 | **peyajAuth `1.8.2`** | Native Folia/Paper | SQLite + HikariCP, PlaceholderAPI, live logins (`0` errors). |
 | **SkBee `3.26.0`** | Native Paper/Folia | 532 elements loaded (`0` errors). Scoreboard/World Creator elements self-disable on Folia. Requires `Skript`. |
-| **VoidGen** | World generator | Default void generator runs with `0` Haybale errors. Pair with [Worlds](https://modrinth.com/plugin/worlds-1), not Multiverse-Core. |
-| **Geyser-Spigot `2.12.2-b1333`** | Native Folia | Enabled cleanly on `udp/19132` (`0` errors; Bedrock client join test pending). |
+| **VoidGen `2.4.0`** | World generator | Default void generator runs with `0` Haybale errors. Pair with [Worlds](https://modrinth.com/plugin/worlds-1), not Multiverse-Core. |
+| **AdvancedServerList `6.0.0-b3`** | Native Paper/Folia | Enabled cleanly and detected Haybale natively (`0` errors). |
+| **PlugManX `3.2.1`** | Native Paper/Folia | Recognized Haybale and hot-reloaded plugins live (`0` Haybale errors). |
+| **Geyser-Spigot `2.12.2-b1342`** | Native Folia | Enabled cleanly on `udp/19132` (`0` errors; Bedrock client join test pending). |
+| **Floodgate `2.2.5-SNAPSHOT` *(b143)*** | Native Folia | Enabled cleanly with Geyser and SkinsRestorer (`0` errors; Bedrock join test pending). |
 
 ## Experimental Working (Unmarked Paper / Spigot)
 
@@ -34,6 +37,7 @@ These plugins do not declare `folia-supported: true` and run via Haybale's defau
 | **Essentials `2.22.0`** *(standard)* | `0` errors on `/gmc`, `/gms`, death/respawn, `/time day`, `/time night`, `/warp`, `/back`, `/fly`, `/flyspeed`, `/vanish`, `/invsee`, `/kit`, `/enderchest`, `/heal`, `/feed`, `/tps`. |
 | **Skript `2.17.2`** | Loaded 3 live scripts including `/perfbar on` and `/bigspawn` (5,643 entities @ 20.00 TPS) with `0` errors. Cross-region edits remain blocked by `TickThread`. |
 | **DiscordSRV `1.30.5`** | Enabled cleanly with `0` errors. |
+| **Multiverse-Inventories `5.3.7`** | Enabled cleanly under `ALLOW_UNMARKED` (`0` errors). |
 | **tps-hud `2.0.0+26.2`** | `getTickTimes()` crash is fixed (`0` Haybale errors), though the plugin has its own bug sending on unregistered channel `tpshud:tps`. |
 
 ## Known Incompatible
