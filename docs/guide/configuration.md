@@ -26,6 +26,7 @@ compatibility:
     global-world-settings: true
     global-console-command-dispatch: true
     off-region-tps-fallback: true
+    plugin-overrides: {}
 
   diagnostics:
     record-runtime-failures: true
@@ -67,9 +68,10 @@ Loading an unmarked plugin never fakes `PluginMeta#isFoliaSupported()`. Unmarked
 Every runtime bridge can be toggled independently and reloaded without restarting:
 - **`legacy-teleport-async`**: Forwards `Entity#teleport` and `Player#teleport` to `teleportAsync(...)` without blocking.
 - **`global-world-time-weather`**: Queues off-global `World` time and weather setters onto the global tick thread.
-- **`global-world-settings`**: Queues off-global `setPVP`, `setHardcore`, `setSpawnLimit`, and `setTicksPerSpawns` onto the global tick thread.
+- **`global-world-settings`**: Queues off-global `setPVP`, `setHardcore`, `setGameRule`, `setGameRuleValue`, `setSpawnLimit`, and `setTicksPerSpawns` onto the global tick thread.
 - **`global-console-command-dispatch`**: Queues off-global `Bukkit#dispatchCommand(ConsoleCommandSender, ...)` calls onto the global tick thread.
 - **`off-region-tps-fallback`**: Lets off-region `getTPS()` and `getAverageTickTime()` read the global tick handle instead of throwing.
+- **`plugin-overrides`**: Optional per-plugin map (`PluginName -> bridge-key: true/false`) that overrides any of the 5 bridge toggles above for specific plugins (case-insensitive, zero overhead when empty).
 
 ### `compatibility.diagnostics`
 - **`record-runtime-failures`**: Records plugin errors for `/haybale diagnostics`.

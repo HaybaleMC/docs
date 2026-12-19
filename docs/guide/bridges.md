@@ -18,7 +18,7 @@ Haybale only bridges legacy calls that can be mapped onto **Folia's real thread-
 ### Global-Tick World Time, Weather & Settings
 - Covers void setters that require the global tick thread:
   - **Time & weather (`global-world-time-weather`):** `setTime`, `setFullTime`, `setStorm`, `setThundering`, `setWeatherDuration`, `setThunderDuration`, `setClearWeatherDuration`.
-  - **World settings (`global-world-settings`):** `setPVP`, `setHardcore`, `setTicksPerSpawns`, `setSpawnLimit`.
+  - **World settings (`global-world-settings`):** `setPVP`, `setHardcore`, `setGameRule`, `setGameRuleValue`, `setTicksPerSpawns`, `setSpawnLimit`.
 - When called from the global tick thread, there is zero extra work.
 - When called from another thread (for example, EssentialsX `/time` run by a player on a region thread), Haybale validates arguments up front and queues the write via `RegionizedServer#addTask(...)` so the mutation still runs strictly on the global tick thread.
 
