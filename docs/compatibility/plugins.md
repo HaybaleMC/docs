@@ -27,6 +27,11 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **PlugManX `3.2.1`** | Native Paper/Folia | Recognized Haybale and hot-reloaded plugins live (`0` Haybale errors). |
 | **Geyser-Spigot `2.12.2-b1342`** | Native Folia | Enabled cleanly on `udp/19132` (`0` errors; Bedrock client join test pending). |
 | **Floodgate `2.2.5-SNAPSHOT` *(b143)*** | Native Folia | Enabled cleanly with Geyser and SkinsRestorer (`0` errors; Bedrock join test pending). |
+| **[Worlds](https://modrinth.com/plugin/worlds-1)** | Native Folia/Paper | Multi-world management verified on live `26.3` server (`0` errors). Recommended Multiverse-Core replacement. |
+| **WorldGuard** | Native Paper/Folia | Region protection verified on live `26.3` server (`0` errors). |
+| **FastAsyncWorldEdit** *(Folia build)* | Native Folia | Verified on live `26.3` server (`0` errors). Make sure to use the **Folia** build, not the Paper build. |
+| **SimpleUHC** | Native Paper/Folia | Live UHC gameplay verified on `26.3` (`0` errors). |
+| **Void `2.9.0`** | Native Paper/Folia | Verified on live `26.3` server (`0` errors). |
 
 ## Experimental Working (Unmarked Paper / Spigot)
 
