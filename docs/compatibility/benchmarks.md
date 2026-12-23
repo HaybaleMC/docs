@@ -15,15 +15,24 @@ Haybale is benchmarked against upstream Canvas with 4 active Overworld regions (
 | **Legacy Async Bridge** | Throws | Rejected | 5.3 µs/op |
 | **Legacy Sync Bridge (On-Region)** | Throws | Rejected | 6.1 µs/op |
 
-## `v26.3-4` Re-Run (After All Bridges)
+## `v26.3-10` Re-Run (All Bridges + Default Performance Optimizations)
 
-| Metric | Haybale `26.3-4` (Compat Off) | Haybale `26.3-4` (Compat On) |
+Measured after adding entity/console command dispatch, gamerule/force-load/world-settings bridges, read-only `ServerTickManager`, per-plugin bridge attribution, and the 7 vanilla-safe Canvas performance defaults:
+
+| Metric | Haybale `26.3-10` (Compat Off) | Haybale `26.3-10` (Compat On) |
 | :--- | ---: | ---: |
-| **Wall Time (300 ticks)** | 15.056 s | 15.056 s |
-| **Active-Region TPS (5s / 15s)** | 20.000 / 20.000 TPS | 19.993 / 20.002 TPS |
-| **Active-Region MSPT (5s avg)** | 0.266 ms | 0.386 ms |
-| **CPU Usage** | 0.78% (0.093 cores) | 0.82% (0.099 cores) |
+| **Wall Time (300 ticks)** | 15.055 s | 15.058 s |
+| **Active-Region TPS (5s / 15s)** | 20.005 / 20.003 TPS | 20.005 / 20.002 TPS |
+| **Active-Region MSPT (5s avg)** | 0.282 ms | 0.257 ms |
+| **Region Tick Mean** | 49.987 ms | 49.992 ms |
+| **Heap Avg / Peak** | 685.7 / 693.5 MB | 635.1 / 642.5 MB |
 | **GC Pauses** | 0 / 0 ms | 0 / 0 ms |
+| **Legacy Async Bridge** | Rejected | 4.7 µs/op |
+| **Legacy Sync Bridge (On-Region)** | Rejected | 10.3 µs/op |
+
+## Live Production Snapshot
+
+Observed on a live `26.3` UHC server running 20 plugins (`Worlds`, `SimpleUHC`, `Void`, `FAWE` Folia, `WorldGuard`, `Essentials`, `Skript`, `SkinsRestorer`, `TAB`, `LuckPerms`, `Simple Voice Chat`, etc.) on Ryzen 9 9950X (5 vCPUs, AVX-512 SIMD, 3 AFFINITY region threads, 2 chunk workers): **20.00 TPS**, **1.64 ms MSPT**, **0 compatibility failures**.
 
 ## Reproducing Locally
 
