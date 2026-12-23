@@ -17,7 +17,7 @@ Back up your worlds before migrating an existing Paper server. Haybale does not 
 2. Place it in your server folder and start it with Java 25:
 
 ```bash
-java -Xms2G -Xmx4G -XX:+UseG1GC -jar haybale-26.3-7.jar --nogui
+java -Xms2G -Xmx4G -XX:+UseG1GC --add-modules=jdk.incubator.vector -jar haybale-26.3-8.jar --nogui
 ```
 
 3. Accept `eula.txt` (`eula=true`) and start the server again.
@@ -35,7 +35,7 @@ Haybale ships an official `PTDL_v2` egg that pulls directly from GitHub Releases
    - `latest` — newest stable build
    - `dev` — newest development/pre-release build
    - `26.3` / `26.4.1` — newest build for that Minecraft version
-   - `v26.3-7` — exact release tag
+   - `v26.3-8` — exact release tag
 
 ## Verifying Startup
 

@@ -32,6 +32,7 @@ export default defineConfig({
           items: [
             { text: 'Getting Started', link: '/guide/getting-started' },
             { text: 'Configuration', link: '/guide/configuration' },
+            { text: 'Performance Tuning', link: '/guide/performance' },
             { text: 'Commands & Permissions', link: '/guide/commands' },
             { text: 'Compatibility Bridges', link: '/guide/bridges' },
             { text: 'Troubleshooting', link: '/guide/troubleshooting' },
