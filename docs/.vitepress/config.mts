@@ -10,7 +10,15 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: '/docs/favicon.ico?v=2', sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/docs/favicon.png?v=2' }],
-    ['meta', { name: 'theme-color', content: '#d9943b' }],
+    ['meta', { name: 'theme-color', content: '#e5a94c' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Haybale Docs' }],
+    ['meta', { property: 'og:description', content: 'Safe Paper/Bukkit plugin compatibility and error diagnostics for region-threaded Minecraft servers.' }],
+    ['meta', { property: 'og:image', content: 'https://haybalemc.github.io/docs/og-banner.png?v=2' }],
+    ['meta', { property: 'og:image:width', content: '1280' }],
+    ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: 'https://haybalemc.github.io/docs/og-banner.png?v=2' }],
   ],
 
   themeConfig: {
