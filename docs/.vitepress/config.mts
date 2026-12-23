@@ -19,7 +19,7 @@ export default defineConfig({
 
     nav: [
       { text: 'Website', link: 'https://haybalemc.github.io/' },
-      { text: 'Guide', link: '/guide/getting-started' },
+      { text: 'Guide', link: '/', activeMatch: '^/($|guide/)' },
       { text: 'Plugins', link: '/compatibility/plugins' },
       { text: 'Development', link: '/development/building' },
       { text: 'Downloads', link: 'https://haybalemc.github.io/downloads/' },
@@ -30,7 +30,7 @@ export default defineConfig({
         {
           text: 'Guide',
           items: [
-            { text: 'Getting Started', link: '/guide/getting-started' },
+            { text: 'Getting Started', link: '/' },
             { text: 'Configuration', link: '/guide/configuration' },
             { text: 'Performance Tuning', link: '/guide/performance' },
             { text: 'Commands & Permissions', link: '/guide/commands' },
