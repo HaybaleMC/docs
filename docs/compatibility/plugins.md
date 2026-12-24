@@ -32,6 +32,11 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **FastAsyncWorldEdit** *(Folia build)* | Native Folia | Verified on live `26.3` server (`0` errors). Make sure to use the **Folia** build, not the Paper build. |
 | **SimpleUHC** | Native Paper/Folia | Live UHC gameplay verified on `26.3` (`0` errors). |
 | **Void `2.9.0`** | Native Paper/Folia | Verified on live `26.3` server (`0` errors). |
+| **Sonar `2.1.55`** | Native Paper/Folia | Anti-bot verification booted and ran cleanly on live `26.3` server (`0` errors). |
+| **ImageFrame `2026.1.7.0`** | Native Paper/Folia | Hooked ViaVersion and PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
+| **ItemEdit `4.0.2`** | Native Paper/Folia | Hooked PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
+| **ItemTag `4.0.0`** | Native Paper/Folia | Hooked PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
+| **RainSync `1.0.0`** | Native Paper/Folia | Enabled cleanly in sender mode on live `26.3` server (`0` errors). |
 
 ## Experimental Working (Unmarked Paper / Spigot)
 

@@ -8,6 +8,7 @@ Haybale only bridges legacy calls that can be mapped onto **Folia's real thread-
 - **Async tasks** (`runTaskAsynchronously`, delayed, repeating) run on `FoliaAsyncScheduler`.
 - **Sync tasks** (`runTask`, `runTaskLater`, `runTaskTimer`, `callSyncMethod`) run on the caller's concrete region via `RegionScheduler` when invoked on a region thread, or follow `legacy-sync-mode` when called off-region.
 - Tasks are tracked by ID for `cancelTask`, `cancelTasks`, and automatic cleanup when a plugin disables.
+- **Zero-delay Folia scheduler compatibility:** Plugins calling `GlobalRegionScheduler`, `RegionScheduler`, or `EntityScheduler` with `0L` delay (`runDelayed` / `runAtFixedRate`, e.g. `InvSeePlusPlus`) automatically clamp `0L` to `1L` ("next tick") when compatibility is enabled, while negative delays still throw.
 - If a bridged task tries to access another region's blocks or entities, `TickThread` still catches and throws immediately.
 
 ### Legacy `Entity#teleport` & `Player#teleport`
@@ -18,7 +19,7 @@ Haybale only bridges legacy calls that can be mapped onto **Folia's real thread-
 ### Global-Tick World Time, Weather & Settings
 - Covers void setters that require the global tick thread:
   - **Time & weather (`global-world-time-weather`):** `setTime`, `setFullTime`, `setStorm`, `setThundering`, `setWeatherDuration`, `setThunderDuration`, `setClearWeatherDuration`.
-  - **World settings (`global-world-settings`):** `setPVP`, `setHardcore`, `setGameRule`, `setGameRuleValue`, `setChunkForceLoaded`, `setTicksPerSpawns`, `setSpawnLimit`.
+  - **World settings (`global-world-settings`):** `setPVP`, `setHardcore`, `setGameRule`, `setGameRuleValue`, `setChunkForceLoaded`, `setMetadata`, `removeMetadata`, `PaperPotionBrewer#resetPotionMixes`, `setTicksPerSpawns`, `setSpawnLimit`.
 - When called from the global tick thread, there is zero extra work.
 - When called from another thread (for example, EssentialsX `/time` run by a player on a region thread), Haybale validates arguments up front and queues the write via `RegionizedServer#addTask(...)` so the mutation still runs strictly on the global tick thread.
 
@@ -26,6 +27,7 @@ Haybale only bridges legacy calls that can be mapped onto **Folia's real thread-
 - Many GUI, shop, crate, NPC, and vote plugins call `Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ...)`, `Bukkit.dispatchCommand(player, ...)`, or `player.performCommand(...)` from player events (other regions) or async callbacks.
 - **`global-console-command-dispatch`:** Queues off-global `ConsoleCommandSender` commands onto `RegionizedServer#addTask(...)` so they execute strictly on the global tick thread without blocking the caller.
 - **`entity-command-dispatch`:** Schedules off-region or async `Entity` / `Player` command dispatches onto Folia's native `EntityScheduler` (`taskScheduler.schedule(...)`) with zero overhead when already on the entity's owning region thread.
+- **`entity-state-bridge`:** Schedules off-region void `Player`/`LivingEntity` state setters (`setScoreboard`, `setGameMode`, `setAllowFlight`, `setFlying`, `setHealth`, `setFoodLevel`, `setSaturation`, `setLevel`, `setExp`, `closeInventory`, `saveData`) onto Folia's `EntityScheduler` after eager argument validation, with zero overhead on the owning region thread.
 - Block and custom command senders keep strict region/global ownership checks.
 
 ### Paper & Bukkit APIs

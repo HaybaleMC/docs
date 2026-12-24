@@ -40,7 +40,7 @@ entities:
 Add `--add-modules=jdk.incubator.vector` **before** `-jar` to enable SIMD operations:
 
 ```bash
-java -Xms4G -Xmx4G -XX:+UseG1GC --add-modules=jdk.incubator.vector -jar haybale-26.3-10.jar --nogui
+java -Xms4G -Xmx4G -XX:+UseG1GC --add-modules=jdk.incubator.vector -jar haybale-26.3-11.jar --nogui
 ```
 
 If you run on Docker or Pterodactyl with 50+ players:
