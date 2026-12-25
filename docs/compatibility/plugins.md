@@ -37,6 +37,21 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **ItemEdit `4.0.2`** | Native Paper/Folia | Hooked PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
 | **ItemTag `4.0.0`** | Native Paper/Folia | Hooked PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
 | **RainSync `1.0.0`** | Native Paper/Folia | Enabled cleanly in sender mode on live `26.3` server (`0` errors). |
+| **DecentHolograms `2.10.2`** | Native Folia | Detected `FOLIA 26.3`, loaded `NBT-API MC26_3`, hooked by `AuraSkills` (`0` errors). |
+| **zMenu `1.1.2.1`** | Native Paper/Folia | SQLite, Paper Dialogs support, 109 component loaders, 5 commands (`0` errors). |
+| **zAuctionHouse `4.0.1.6`** | Native Folia | Hooked `Vault`, `zMenu` (25+ menus), and `PlaceholderAPI` (`0` errors). |
+| **HuskHomes `4.11.2`** | Native Paper/Folia | Enabled cleanly with `PlaceholderAPI` expansion (`0` errors). |
+| **Bolt `1.2.37`** | Native Folia | Block and entity protections loaded cleanly (`0` errors). |
+| **CrazyCrates `26.1.2`** | Native Paper/Folia | Enabled cleanly with `PlaceholderAPI` expansion (`0` errors). |
+| **MiniMOTD `2.2.5`** | Native Paper/Folia | Enabled cleanly (`0` errors). |
+| **QuickShop-Hikari `6.3.0.6`** | Native Folia | All self-tests `[OK]`, H2 DB v21, `PlaceholderAPI` (`0` errors; pair with Vault + an economy plugin). |
+| **BlueMap `5.31`** | Native Folia | Detected Folia mode cleanly (`0` errors; set `accept-download: true` in `core.conf`). |
+| **AxTrade `1.30.0`** | Native Folia | Loaded `axapi` `v26_3`, hooked `Vault` and `PlaceholderAPI` (`0` errors). |
+| **GSit `3.9.0`** | Native Folia | Enabled cleanly and linked `PlaceholderAPI` (`0` errors). |
+| **GrimAC `2.3.75`** | Native Folia | Loaded `PacketEvents` `V_26_3`/`V_26_4` + SQLite datastore + `PlaceholderAPI` (`0` errors). |
+| **LibertyBans `1.2.0-M1`** | Native Folia | Detected Haybale `26.3-12`, applied 17 Flyway migrations and 22 commands (`0` errors). |
+| **AuraSkills `2.4.2`** | Native Folia | Loaded 11 skills, 333 sources, 7 menus, `NBTAPI MC26_3`, hooked `Vault` + `DecentHolograms` (`0` errors). |
+| **DiscordSRV `1.30.6`** | Native Folia | Enabled cleanly with `0` errors *(configure a bot token in `config.yml` to connect)*. |
 
 ## Experimental Working (Unmarked Paper / Spigot)
 
@@ -47,7 +62,10 @@ These plugins do not declare `folia-supported: true` and run via Haybale's defau
 | **Essentials `2.22.0`** *(standard)* | `0` errors on `/gmc`, `/gms`, death/respawn, `/time day`, `/time night`, `/warp`, `/back`, `/fly`, `/flyspeed`, `/vanish`, `/invsee`, `/kit`, `/enderchest`, `/heal`, `/feed`, `/tps`. |
 | **InvSeePlusPlus `0.31.25`** | Loads and enables cleanly with `0` errors via Haybale's zero-delay Folia scheduler compatibility (`v26.3-11+`). |
 | **Skript `2.17.2`** | Loaded 3 live scripts including `/perfbar on` and `/bigspawn` (5,643 entities @ 20.00 TPS) with `0` errors. Cross-region edits remain blocked by `TickThread`. |
-| **DiscordSRV `1.30.5`** | Enabled cleanly with `0` errors. |
+| **Vault `1.7.4-custom`** | Enabled cleanly under `ALLOW_UNMARKED` and hooked by `AuraSkills`, `AxTrade`, and `zAuctionHouse` (`0` errors). |
+| **GriefPrevention `16.18.8`** | Enabled cleanly in file mode under `ALLOW_UNMARKED` (`0` errors). |
+| **DeluxeMenus `1.14.1-Release`** | Loaded 3 GUI menus and hooked `PlaceholderAPI` (`0` Haybale errors; optional `nbt_*` item options skip on 26.3 NMS). |
+| **ChestSort `1.3`** | Enabled cleanly under `ALLOW_UNMARKED` (`0` errors). |
 | **Multiverse-Inventories `5.3.7`** | Enabled cleanly under `ALLOW_UNMARKED` (`0` errors). |
 | **tps-hud `2.0.0+26.2`** | `getTickTimes()` crash is fixed (`0` Haybale errors), though the plugin has its own bug sending on unregistered channel `tpshud:tps`. |
 
@@ -57,5 +75,6 @@ These plugins do not declare `folia-supported: true` and run via Haybale's defau
 | :--- | :--- | :--- |
 | **Multiverse-Core `5.8.2`–`5.8.3`** | Calls cross-region `CraftBlock#getType()` in `BlockSafety`, off-global `createWorld()` on player `/mv create`, and sync `unloadWorld()`. | **[Worlds](https://modrinth.com/plugin/worlds-1)** *(Folia/Paper 26.3)* |
 | **FastAsyncWorldEdit `2.16.3`** *(Paper build)* | Reads removed Paper NMS field `MinecraftServer.currentTick` on `//wand`. | Use a Folia-compatible WorldEdit/FAWE build |
+| **Veinminer `2.14.1`** | Calls removed MC `26.3` NMS method `BlockPredicateArgument.blockPredicate()` on command registration (not a Folia bug). | Wait for a Veinminer MC `26.3` update |
 
 Have a plugin test result to add? Share `/haybale diagnostics report` on [Discord](https://discord.gg/hZAaKgrHAW) or open a PR to [docs/COMPATIBILITY_MATRIX.md](https://github.com/HaybaleMC/Haybale/blob/main/docs/COMPATIBILITY_MATRIX.md).
