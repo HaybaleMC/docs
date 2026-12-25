@@ -6,19 +6,30 @@ export default defineConfig({
   base: '/docs/',
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: 'https://haybalemc.github.io/docs/',
+  },
 
   head: [
     ['link', { rel: 'icon', href: '/docs/favicon.ico?v=2', sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/docs/favicon.png?v=2' }],
+    ['meta', { name: 'robots', content: 'index, follow' }],
+    ['meta', { name: 'keywords', content: 'Haybale docs, HaybaleMC, Canvas fork, Folia fork, Minecraft 26.3 server, Paper plugin compatibility' }],
     ['meta', { name: 'theme-color', content: '#e5a94c' }],
+    ['meta', { property: 'og:site_name', content: 'Haybale Docs' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Haybale Docs' }],
     ['meta', { property: 'og:description', content: 'Safe Paper/Bukkit plugin compatibility and error diagnostics for region-threaded Minecraft servers.' }],
-    ['meta', { property: 'og:image', content: 'https://haybalemc.github.io/docs/og-banner.png?v=2' }],
+    ['meta', { property: 'og:image', content: 'https://haybalemc.github.io/docs/og-banner.png' }],
+    ['meta', { property: 'og:image:secure_url', content: 'https://haybalemc.github.io/docs/og-banner.png' }],
+    ['meta', { property: 'og:image:type', content: 'image/png' }],
     ['meta', { property: 'og:image:width', content: '1280' }],
     ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { property: 'og:image:alt', content: 'Haybale Docs' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://haybalemc.github.io/docs/og-banner.png?v=2' }],
+    ['meta', { name: 'twitter:title', content: 'Haybale Docs' }],
+    ['meta', { name: 'twitter:description', content: 'Safe Paper/Bukkit plugin compatibility and error diagnostics for region-threaded Minecraft servers.' }],
+    ['meta', { name: 'twitter:image', content: 'https://haybalemc.github.io/docs/og-banner.png' }],
   ],
 
   themeConfig: {
