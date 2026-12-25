@@ -1,10 +1,21 @@
 # Performance Tuning
 
-Haybale enables **7 vanilla-safe Canvas optimizations by default** for new server installs. Existing servers can copy the same values into `config/canvas-server.yml` and `config/canvas-worlds.yml`, and optionally tune the extra settings below.
+Haybale ships with **SMP-safe performance defaults** enabled out of the box across `config/haybale.yml`, `config/canvas-server.yml`, `config/canvas-worlds.yml`, and `config/paper-world-defaults.yml` — including **Dynamic Activation of Brain (DAB)** and zero-tradeoff engine defaults. Existing servers can copy the defaults below, or apply the optional **SMP Tuning Preset** if they want even more headroom.
 
 ## Enabled by Default in Haybale
 
-These ship enabled out of the box because they keep vanilla gameplay intact while cutting CPU and network overhead:
+These ship enabled for new server installs because they preserve vanilla SMP gameplay (redstone, mob farms, villagers, PvP) while cutting CPU, stutter, and network overhead:
+
+**`config/haybale.yml`**
+```yaml
+performance:
+  dab:
+    enabled: true
+    start-distance: 12
+    max-tick-freq: 20
+    activation-dist-mod: 8
+    blacklisted-entities: []
+```
 
 **`config/canvas-server.yml`**
 ```yaml
@@ -22,26 +33,52 @@ networking:
 enable-suffocation-optimization: true
 cactus-check-survival-before-growth: true
 
+visuals:
+  particles:
+    disable-sprint-particles: true
+    disable-water-splash-particles: true
+    disable-death-particles: true
+
 entities:
   item-entities:
     item-entities-wait-two-seconds-for-merge-check-always: true
+  villagers:
+    villager-acquire-poi-tasks-load-chunks: false
 ```
 
-- **`fluid-post-processing-algorithm: "FILTERED"`** skips fluid post-processing ticks during chunk generation that cannot flow anywhere.
+**`config/paper-world-defaults.yml`**
+```yaml
+environment:
+  optimize-explosions: true
+
+entities:
+  behavior:
+    inactive-mob-goal-selector-throttle-rate: 2
+```
+
+### What each default does
+- **Dynamic Activation of Brain (`performance.dab`)** smoothly lowers AI tick frequency for distant idle mobs (`12+` blocks away, down to a `1 Hz` floor) while keeping nearby mobs, combat targets, injured/riding/leashed entities, and trading/sleeping/panicking/raiding villagers at full 20 Hz vanilla speed.
+- **`fluid-post-processing-algorithm: "FILTERED"`** skips chunk-gen fluid post-processing ticks that cannot flow anywhere.
 - **`strip-lore-from-entity-items`** skips sending unused lore on dropped items, item frames, and item displays (the item keeps its lore).
 - **`alternative-player-list-tick`** spreads tab-list ping updates across ticks instead of spiking all players at once.
 - **`purpur-alternative-keepalive`** sends 1s keepalives and only kicks after 30s with no response.
 - **`enable-suffocation-optimization`** checks suffocation every 10 ticks, matching vanilla's suffocation cooldown.
 - **`cactus-check-survival-before-growth`** pops cactus drops and break particles directly when a growing cactus cannot survive.
+- **`visuals.particles.disable-{sprint,water-splash,death}-particles`** skips server-side particle RNG loops that are no-ops on dedicated servers (players see identical visuals).
 - **`item-entities-wait-two-seconds-for-merge-check-always`** checks item merging every 2s instead of every 2 ticks while moving.
+- **`villagers.villager-acquire-poi-tasks-load-chunks: false`** stops villagers from loading unloaded chunks just to scan for beds or job sites.
+- **`environment.optimize-explosions`** uses Paper's faster explosion entity-exposure calculation with identical blast radius and drops.
+- **`inactive-mob-goal-selector-throttle-rate: 2`** throttles AI goal selectors for mobs already outside activation range.
 
-## 1. JVM Flags & Container Limits
+## 1. JVM Flags & SIMD (`jdk.incubator.vector`)
 
-Add `--add-modules=jdk.incubator.vector` **before** `-jar` to enable SIMD operations:
+Canvas includes SIMD vector optimizations, but the JVM only activates them when you pass `--add-modules=jdk.incubator.vector` **before** `-jar`:
 
 ```bash
 java -Xms4G -Xmx4G -XX:+UseG1GC --add-modules=jdk.incubator.vector -jar haybale-26.3-11.jar --nogui
 ```
+
+Look for `SIMD operations detected as functional` in your startup log to confirm it is active.
 
 If you run on Docker or Pterodactyl with 50+ players:
 - **Container PID limit:** Raise `container_pid_limit` in Pterodactyl Wings (`/etc/pterodactyl/config.yml`) from `512` to `2048`–`4096`. Region threads, Netty workers, and async plugin pools can hit `pthread_create failed (EAGAIN)` under the default `512` cap.
@@ -49,35 +86,30 @@ If you run on Docker or Pterodactyl with 50+ players:
 
 ## 2. Region Scheduler (`config/paper-global.yml`)
 
-Switch to Canvas's `AFFINITY` scheduler for better region-to-thread locality:
+Haybale inherits Canvas's `AFFINITY` region scheduler by default for strong region-to-thread locality:
 
 ```yaml
 threaded-regions:
   scheduler: AFFINITY
 ```
 
-## 3. Optional Tweaks (Mild Gameplay Tradeoffs)
+## 3. Optional SMP Tuning Preset (Mild Tradeoffs)
 
-These stay **off by default** because they slightly change vanilla behavior. Enable only what fits your server:
+These stay **off by default** to preserve strict vanilla parity. Copy only the tweaks that match your SMP style:
 
-**`config/canvas-server.yml`**
+**`config/paper-world-defaults.yml`**
 ```yaml
-networking:
-  filter-velocity-packet: true
-
-chunk-system:
-  optimize-treasure-map-locating: true
+misc:
+  redstone-implementation: ALTERNATE_CURRENT
 ```
 
-- **`filter-velocity-packet`** cuts entity velocity bandwidth significantly by only sending motion packets for entities that visually depend on them (may affect modded clients or custom entity motion).
-- **`optimize-treasure-map-locating`** jumps straight to `maxSearchRadius` instead of scanning outward, avoiding lag spikes at the cost of picking a farther structure instead of the closest one.
+- **`redstone-implementation: ALTERNATE_CURRENT`** makes redstone dust up to ~20× faster. Safe for nearly all survival doors, sorters, and farms; only changes update order on ultra-technical redstone contraptions.
 
 **`config/canvas-worlds.yml`** (or per-world inside `<world>/canvas-patch.yml`)
 ```yaml
 entities:
   fast-orbs: true
   villagers:
-    villager-acquire-poi-tasks-load-chunks: false
     reduce-job-site-poi-search-range: true
     reduce-home-poi-search-range: true
     reduce-meeting-point-poi-search-range: true
@@ -87,10 +119,19 @@ blocks:
     spawned-entities-have-no-collision: true
 ```
 
-- **`villagers.reduce-*-poi-search-range`** shrinks villager POI search from 48 blocks to 16 blocks (faster ticks, but villagers ignore beds/workstations beyond 16 blocks).
-- **`entities.fast-orbs`** merges nearby XP orbs into a single orb and removes pickup delay (great for heavy XP farms).
-- **`blocks.spawner.spawned-entities-have-no-collision`** skips entity pushing for spawner mobs.
+- **`entities.fast-orbs`** merges nearby XP orbs infinitely into one orb and removes pickup delay (great for Enderman/Guardian/Gold XP farms; makes XP pickup instant instead of vanilla trickle).
+- **`villagers.reduce-*-poi-search-range`** shrinks villager POI search from 48 blocks to 16 blocks (faster ticks in trading halls, but villagers ignore beds/workstations beyond 16 blocks).
+- **`blocks.spawner.spawned-entities-have-no-collision`** skips entity pushing for spawner mobs (great for spawner grinders).
 - **AFK / queue hubs:** Add `visuals.dont-track-players-in-entity-tracking: true` inside that world's `canvas-patch.yml` so players don't receive movement packets from other players in the hub.
+
+**`config/canvas-server.yml`**
+```yaml
+networking:
+  filter-velocity-packet: true
+```
+
+- **`filter-velocity-packet`** cuts entity velocity bandwidth up to ~60% by sending motion packets only for entities that visually depend on them (may cause minor velocity jitter on niche projectiles or TNT cannons).
+- **Avoid `optimize-treasure-map-locating: true` on survival SMPs** unless you don't mind treasure maps pointing to a distant structure instead of the nearest one.
 
 ## 4. Profiling
 

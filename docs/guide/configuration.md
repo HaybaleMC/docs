@@ -33,6 +33,14 @@ compatibility:
   diagnostics:
     record-runtime-failures: true
     max-failure-samples-per-plugin: 25
+
+performance:
+  dab:
+    enabled: true
+    start-distance: 12
+    max-tick-freq: 20
+    activation-dist-mod: 8
+    blacklisted-entities: []
 ```
 
 ## Options
@@ -81,9 +89,17 @@ Every runtime bridge can be toggled independently and reloaded without restartin
 - **`record-runtime-failures`**: Records plugin errors for `/haybale diagnostics`.
 - **`max-failure-samples-per-plugin`**: Number of recent error samples kept per plugin (`1`–`200`, default `25`).
 
+### `performance.dab`
+Dynamic Activation of Brain (DAB) reduces AI tick frequency for distant idle mobs while keeping nearby mobs, combat targets, injured/riding/leashed entities, and trading/sleeping/panicking/raiding villagers at full vanilla speed:
+- **`enabled`**: Enable DAB (default `true`).
+- **`start-distance`**: Distance in blocks from the nearest player before throttling starts (`>= 1`, default `12`).
+- **`max-tick-freq`**: Maximum ticks between AI updates for distant mobs (`1`–`100`, default `20`).
+- **`activation-dist-mod`**: Distance scaling exponent — higher values throttle more gently (`1`–`16`, default `8`).
+- **`blacklisted-entities`**: List of entity types that always tick at full speed regardless of distance (e.g. `["villager", "iron_golem"]`).
+
 ## Reloading & Bad YAML Safety
 
-Run `/haybale compatibility reload` to apply scheduler, bridge, and diagnostics changes immediately (plugin-loading changes take effect on restart).
+Run `/haybale compatibility reload` to apply scheduler, bridge, diagnostics, and DAB changes immediately (plugin-loading changes take effect on restart).
 
 - If `config/haybale.yml` has invalid YAML **on reload**, Haybale keeps the last working config and prints the error.
 - If `config/haybale.yml` has invalid YAML **at boot**, Haybale locks down to `strictFallback()` (`STRICT` mode, all bridges off) so a typo can never accidentally bypass `blocked-plugins`.
