@@ -20,8 +20,8 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Haybale Docs' }],
     ['meta', { property: 'og:description', content: 'Safe Paper/Bukkit plugin compatibility and error diagnostics for region-threaded Minecraft servers.' }],
-    ['meta', { property: 'og:image', content: 'https://haybalemc.github.io/docs/og-banner.png' }],
-    ['meta', { property: 'og:image:secure_url', content: 'https://haybalemc.github.io/docs/og-banner.png' }],
+    ['meta', { property: 'og:image', content: 'https://haybalemc.github.io/docs/social-banner.png' }],
+    ['meta', { property: 'og:image:secure_url', content: 'https://haybalemc.github.io/docs/social-banner.png' }],
     ['meta', { property: 'og:image:type', content: 'image/png' }],
     ['meta', { property: 'og:image:width', content: '1280' }],
     ['meta', { property: 'og:image:height', content: '640' }],
@@ -29,7 +29,7 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: 'Haybale Docs' }],
     ['meta', { name: 'twitter:description', content: 'Safe Paper/Bukkit plugin compatibility and error diagnostics for region-threaded Minecraft servers.' }],
-    ['meta', { name: 'twitter:image', content: 'https://haybalemc.github.io/docs/og-banner.png' }],
+    ['meta', { name: 'twitter:image', content: 'https://haybalemc.github.io/docs/social-banner.png' }],
   ],
 
   themeConfig: {
