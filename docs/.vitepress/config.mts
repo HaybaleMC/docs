@@ -14,7 +14,7 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/docs/favicon.ico?v=2', sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/docs/favicon.png?v=2' }],
     ['meta', { name: 'robots', content: 'index, follow' }],
-    ['meta', { name: 'keywords', content: 'Haybale docs, HaybaleMC, Canvas fork, Folia fork, Minecraft 26.3 server, Paper plugin compatibility' }],
+    ['meta', { name: 'keywords', content: 'Haybale docs, HaybaleMC, Canvas fork, Folia fork, Minecraft 26.3 server, Minecraft 26.4.1 server, Paper plugin compatibility' }],
     ['meta', { name: 'theme-color', content: '#e5a94c' }],
     ['meta', { property: 'og:site_name', content: 'Haybale Docs' }],
     ['meta', { property: 'og:type', content: 'website' }],
@@ -60,7 +60,7 @@ export default defineConfig({
         {
           text: 'Compatibility',
           items: [
-            { text: 'Tested Plugins (26.3)', link: '/compatibility/plugins' },
+            { text: 'Tested Plugins', link: '/compatibility/plugins' },
             { text: 'Benchmarks', link: '/compatibility/benchmarks' },
           ],
         },
