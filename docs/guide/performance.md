@@ -75,7 +75,7 @@ entities:
 Canvas includes SIMD vector optimizations, but the JVM only activates them when you pass `--add-modules=jdk.incubator.vector` **before** `-jar`:
 
 ```bash
-java -Xms4G -Xmx4G -XX:+UseG1GC --add-modules=jdk.incubator.vector -jar haybale-26.3-12.jar --nogui
+java -Xms4G -Xmx4G -XX:+UseG1GC --add-modules=jdk.incubator.vector -jar haybale-26.4.1-1.jar --nogui
 ```
 
 Look for `SIMD operations detected as functional` in your startup log to confirm it is active.
