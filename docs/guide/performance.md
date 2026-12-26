@@ -84,14 +84,28 @@ If you run on Docker or Pterodactyl with 50+ players:
 - **Container PID limit:** Raise `container_pid_limit` in Pterodactyl Wings (`/etc/pterodactyl/config.yml`) from `512` to `2048`–`4096`. Region threads, Netty workers, and async plugin pools can hit `pthread_create failed (EAGAIN)` under the default `512` cap.
 - **Off-heap memory headroom:** Set `-Xmx` at least **1.5–2 GB lower** than your container RAM limit for native thread stacks and network buffers.
 
-## 2. Region Scheduler (`config/paper-global.yml`)
+## 2. Region Scheduler & Thread Sizing (`config/paper-global.yml`)
 
 Haybale inherits Canvas's `AFFINITY` region scheduler by default for strong region-to-thread locality:
 
 ```yaml
 threaded-regions:
   scheduler: AFFINITY
+  threads: -1
+
+chunk-system:
+  worker-threads: -1
+  io-threads: -1
 ```
+
+Folia's `-1` auto-sizing is conservative on 4–12 vCPU VPS and Pterodactyl containers (often picking only `1` region tick thread). Recommended values by container CPU count:
+
+| Container CPUs | `threaded-regions.threads` | `chunk-system.worker-threads` | `chunk-system.io-threads` |
+| :--- | :--- | :--- | :--- |
+| **1–2 vCPUs** | `-1` *(auto)* | `-1` *(auto)* | `1` |
+| **4 vCPUs** | `2` | `2` | `1` |
+| **6–8 vCPUs** | `3`–`4` | `2`–`3` | `1`–`2` |
+| **16+ vCPUs** | `-1` *(auto)* | `-1` *(auto)* | `-1` *(auto)* |
 
 ## 3. Optional SMP Tuning Preset (Mild Tradeoffs)
 
