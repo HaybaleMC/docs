@@ -1,4 +1,4 @@
-# Tested Plugins (Minecraft 26.3)
+# Tested Plugins (Minecraft 26.3 & 26.4.1)
 
 Plugins are only marked **Verified** after live testing under region ticking with zero thread errors.
 
@@ -29,7 +29,7 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **Floodgate `2.2.5-SNAPSHOT` *(b143)*** | Native Folia | Enabled cleanly with Geyser and SkinsRestorer (`0` errors; Bedrock join test pending). |
 | **[Worlds `4.6.0`](https://modrinth.com/plugin/worlds-1)** | Native Folia/Paper | Multi-world management verified on live `26.3` server (`0` errors). Recommended Multiverse-Core replacement. |
 | **WorldGuard `7.0.22`** | Native Paper/Folia | Region protection verified on live `26.3` server (`0` errors). |
-| **FastAsyncWorldEdit** *(Folia build)* | Native Folia | Verified on live `26.3` server (`0` errors). Make sure to use the **Folia** build, not the Paper build. |
+| **FastAsyncWorldEdit `3.0.0-SNAPSHOT+579bb28`** | Native Folia | Verified on `26.3` and `26.4.1` (`//set`, `//regen`, `//setbiome`, `//snow`, `//sphere`, `//undo` — `0` errors). Enable `use-vector-api: true` in FAWE config for SIMD speedup. |
 | **SimpleUHC / UHCRoyale `1.1`** | Native Paper/Folia | Live UHC gameplay verified on `26.3` (`0` errors). |
 | **Void `2.9.0`** | Native Paper/Folia | Verified on live `26.3` server (`0` errors). |
 | **Sonar `2.1.55`** | Native Paper/Folia | Anti-bot verification booted and ran cleanly on live `26.3` server (`0` errors). |
@@ -37,7 +37,7 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **ItemEdit `4.0.2`** | Native Paper/Folia | Hooked PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
 | **ItemTag `4.0.0`** | Native Paper/Folia | Hooked PlaceholderAPI cleanly on live `26.3` server (`0` errors). |
 | **RainSync `1.0.0`** | Native Paper/Folia | Enabled cleanly in sender mode on live `26.3` server (`0` errors). |
-| **DecentHolograms `2.10.2`** | Native Folia | Detected `FOLIA 26.3`, loaded `NBT-API MC26_3`, hooked by `AuraSkills` (`0` errors). |
+| **DecentHolograms `2.10.2`** | Native Folia | Verified on `26.3` (`FOLIA 26.3`, `NBT-API MC26_3`, `0` errors). On `26.4.1`, `2.10.2` self-disables until updated by DecentHolograms. |
 | **zMenu `1.1.2.1`** | Native Paper/Folia | SQLite, Paper Dialogs support, 109 component loaders, 5 commands (`0` errors). |
 | **zAuctionHouse `4.0.1.6`** | Native Folia | Hooked `Vault`, `zMenu` (25+ menus), and `PlaceholderAPI` (`0` errors). |
 | **HuskHomes `4.11.2`** | Native Paper/Folia | Enabled cleanly with `PlaceholderAPI` expansion (`0` errors). |
@@ -46,11 +46,11 @@ Plugins are only marked **Verified** after live testing under region ticking wit
 | **MiniMOTD `2.2.5`** | Native Paper/Folia | Enabled cleanly (`0` errors). |
 | **QuickShop-Hikari `6.3.0.6`** | Native Folia | All self-tests `[OK]`, H2 DB v21, `PlaceholderAPI` (`0` errors; pair with Vault + an economy plugin). |
 | **BlueMap `5.31`** | Native Folia | Detected Folia mode cleanly (`0` errors; set `accept-download: true` in `core.conf`). |
-| **AxTrade `1.30.0`** | Native Folia | Loaded `axapi` `v26_3`, hooked `Vault` and `PlaceholderAPI` (`0` errors). |
+| **AxTrade `1.30.0`** | Native Folia | Loaded `axapi` `v26_3`/`v26_4`, hooked `Vault` and `PlaceholderAPI` (`0` errors on `26.3` & `26.4.1`). |
 | **GSit `3.9.0`** | Native Folia | Enabled cleanly and linked `PlaceholderAPI` (`0` errors). |
-| **GrimAC `2.3.75`** | Native Folia | Loaded `PacketEvents` `V_26_3`/`V_26_4` + SQLite datastore + `PlaceholderAPI` (`0` errors). |
-| **LibertyBans `1.2.0-M1`** | Native Folia | Detected Haybale `26.3-12`, applied 17 Flyway migrations and 22 commands (`0` errors). |
-| **AuraSkills `2.4.2`** | Native Folia | Loaded 11 skills, 333 sources, 7 menus, `NBTAPI MC26_3`, hooked `Vault` + `DecentHolograms` (`0` errors). |
+| **GrimAC `2.3.75`** | Native Folia | Loaded `PacketEvents` `V_26_3`/`V_26_4` + SQLite datastore + `PlaceholderAPI` (`0` errors on `26.3`; non-fatal Brigadier fallback warning on `26.4.1`). |
+| **LibertyBans `1.2.0-M1`** | Native Folia | Detected Haybale `26.3`/`26.4.1`, applied 17 Flyway migrations and 22 commands (`0` errors). |
+| **AuraSkills `2.4.2`** | Native Folia | Loaded 11 skills, 7 menus, `NBTAPI MC26_3`/`MC26_4`, hooked `Vault` (`0` errors on `26.3` & `26.4.1`). |
 | **DiscordSRV `1.30.6`** | Native Folia | Enabled cleanly with `0` errors *(configure a bot token in `config.yml` to connect)*. |
 
 ## Experimental Working (Unmarked Paper / Spigot)
@@ -63,7 +63,7 @@ These plugins do not declare `folia-supported: true` and run via Haybale's defau
 | **InvSeePlusPlus `0.31.25`** | Loads and enables cleanly with `0` errors via Haybale's zero-delay Folia scheduler compatibility (`v26.3-11+`). |
 | **Skript `2.17.2`** | Loaded 3 live scripts including `/perfbar on` and `/bigspawn` (5,643 entities @ 20.00 TPS) with `0` errors. Cross-region edits remain blocked by `TickThread`. |
 | **Vault `1.7.4-custom`** | Enabled cleanly under `ALLOW_UNMARKED` and hooked by `AuraSkills`, `AxTrade`, and `zAuctionHouse` (`0` errors). |
-| **GriefPrevention `16.18.8`** | Enabled cleanly in file mode under `ALLOW_UNMARKED` (`0` errors). |
+| **GriefPrevention `16.18.8`** | Boots in file mode under `ALLOW_UNMARKED`, **but** periodic claim-block accrual (`DeliverClaimBlocksTask`) throws a `TickThread` violation on `CraftBlock#isLiquid()` when players are online (plugin-side global-task bug). For full SMP use, switch to a Folia fork of GriefPrevention or **HuskClaims** / **Lands** / **GriefDefender**. |
 | **DeluxeMenus `1.14.1-Release`** | Loaded 3 GUI menus and hooked `PlaceholderAPI` (`0` Haybale errors; optional `nbt_*` item options skip on 26.3 NMS). |
 | **ChestSort `1.3`** | Enabled cleanly under `ALLOW_UNMARKED` (`0` errors). |
 | **Multiverse-Inventories `5.3.7`** | Enabled cleanly under `ALLOW_UNMARKED` (`0` errors). |
